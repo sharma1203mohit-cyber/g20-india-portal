@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G20 India Strategic Intelligence & Policy Portal | Mohit Sharma</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- Executive Top Ribbon -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 via-white to-emerald-600 p-0.5 shadow-lg">
+          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center font-black text-amber-400 text-sm">
+            G20
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+              INDIA G20 POLICY & ECONOMIC INTELLIGENCE
+            </h1>
+            <span class="hidden md:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+              Verified Briefing
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">
+            Curated & Published by <span class="text-amber-400 font-semibold">Mohit Sharma</span> • Vasudhaiva Kutumbakam Analytics Desk
+          </p>
+        </div>
+      </div>
+
+      <!-- Power BI-Style Global Pillar Slicer -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-semibold text-slate-400 mr-1">Pillar Slicer:</span>
+        <button data-pillar="ALL" class="pillar-btn active">All Pillars</button>
+        <button data-pillar="DPI" class="pillar-btn">Digital (DPI)</button>
+        <button data-pillar="GREEN" class="pillar-btn">Green Energy</button>
+        <button data-pillar="TRADE" class="pillar-btn">IMEC & Trade</button>
+        <button data-pillar="SOUTH" class="pillar-btn">Global South</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- Executive Banner & KPI Scorecards -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-5 bi-card p-6 flex flex-col justify-between bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/70">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">New Delhi Leaders' Declaration</span>
+          <h2 class="text-2xl font-extrabold text-white mt-2 leading-snug">
+            83 Paragraphs. 100% Consensus. Shaping Global Governance.
+          </h2>
+          <p class="text-sm text-slate-300 mt-2.5 leading-relaxed">
+            Interactive analytical overview of India’s G20 Presidency outcomes—spanning Digital Public Infrastructure, the Global Biofuels Alliance, the India–Middle East–Europe Economic Corridor (IMEC), and African Union inclusion.
+          </p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+          <span>Active Filter: <strong id="activePillarLabel" class="text-amber-400">ALL PILLARS</strong></span>
+          <button onclick="resetAllFilters()" class="text-sky-400 hover:text-sky-300 font-semibold cursor-pointer">
+            Reset Slicers ↺
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Interactive KPI Tiles -->
+      <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+        <div class="bi-card p-4 flex flex-col justify-between">
+          <span class="text-xs font-semibold text-slate-400">G20 Global GDP Share</span>
+          <div class="my-2">
+            <div class="text-2xl sm:text-3xl font-black text-white">~85%</div>
+            <div class="text-[11px] text-emerald-400 font-semibold mt-1">▲ +75% Global Trade</div>
+          </div>
+          <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+            <div class="bg-emerald-400 h-full w-[85%]"></div>
+          </div>
+        </div>
+
+        <div class="bi-card p-4 flex flex-col justify-between">
+          <span class="text-xs font-semibold text-slate-400">Consensus Paragraphs</span>
+          <div class="my-2">
+            <div class="text-2xl sm:text-3xl font-black text-amber-400">83 / 83</div>
+            <div class="text-[11px] text-amber-300 font-semibold mt-1">Unanimous Adoption</div>
+          </div>
+          <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+            <div class="bg-amber-400 h-full w-full"></div>
+          </div>
+        </div>
+
+        <div class="bi-card p-4 flex flex-col justify-between">
+          <span class="text-xs font-semibold text-slate-400">Clean Energy Target</span>
+          <div class="my-2">
+            <div class="text-2xl sm:text-3xl font-black text-sky-400">3× by 2030</div>
+            <div class="text-[11px] text-sky-300 font-semibold mt-1">Global Renewables Goal</div>
+          </div>
+          <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+            <div class="bg-sky-400 h-full w-[78%]"></div>
+          </div>
+        </div>
+
+        <div class="bi-card p-4 flex flex-col justify-between">
+          <span class="text-xs font-semibold text-slate-400">G20 Permanent Members</span>
+          <div class="my-2">
+            <div class="text-2xl sm:text-3xl font-black text-purple-400">21</div>
+            <div class="text-[11px] text-purple-300 font-semibold mt-1">+ African Union (55 Nations)</div>
+          </div>
+          <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+            <div class="bg-purple-400 h-full w-[92%]"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Power BI Interactive Charts Row -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 bi-card p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold text-white">G20 Major Economies: Real GDP Growth & Momentum (%)</h3>
+            <p class="text-xs text-slate-400">Interactive comparative view highlighting India's growth leadership among G20 peers</p>
+          </div>
+          <select id="chartMetricSelect" class="bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 px-3 py-1.5 rounded-lg">
+            <option value="gdpGrowth">Real GDP Growth Rate (%)</option>
+            <option value="digitalShare">Real-Time Digital Payments Volume (Billions)</option>
+          </select>
+        </div>
+        <div class="h-72">
+          <canvas id="primaryBarChart"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bi-card p-5">
+        <div class="mb-4">
+          <h3 class="text-base font-bold text-white">New Delhi Declaration: Strategic Outcome Weightage</h3>
+          <p class="text-xs text-slate-400">Click a slice or use top slicers to filter briefings & matrix below</p>
+        </div>
+        <div class="h-72 flex items-center justify-center">
+          <canvas id="pillarDoughnutChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Strategic Infographic: IMEC & DPI Architecture -->
+    <section class="bi-card p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <h3 class="text-base font-bold text-white">Visual Corridor & Infrastructure Blueprint (IMEC + India Stack DPI)</h3>
+          <p class="text-xs text-slate-400">Multimodal rail-shipping connectivity and open digital public goods architecture</p>
+        </div>
+        <span class="text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">
+          Interactive Schematic
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+        <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+          <div class="text-amber-400 font-extrabold uppercase tracking-wider">01 • East Corridor (India → Gulf)</div>
+          <p class="text-slate-300 leading-relaxed">
+            Connects Indian west-coast ports (Mundra, Kandla, JNPT) via maritime shipping lanes to UAE ports (Fujairah/Jebel Ali), cutting transit bottlenecks.
+          </p>
+          <div class="pt-1 font-mono text-emerald-400">Ports → Maritime Link → UAE Rail Hub</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+          <div class="text-sky-400 font-extrabold uppercase tracking-wider">02 • Northern Corridor (Gulf → Europe)</div>
+          <p class="text-slate-300 leading-relaxed">
+            Cross-border rail network across UAE, Saudi Arabia, and Jordan to Haifa port, connecting onward to Piraeus (Greece) and European rail grids, paired with clean hydrogen pipelines and high-speed data cables.
+          </p>
+          <div class="pt-1 font-mono text-sky-400">Rail + Green H₂ Pipe + Subsea Fiber</div>
+        </div>
+
+        <div class="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2">
+          <div class="text-emerald-400 font-extrabold uppercase tracking-wider">03 • Global DPI & One Future Alliance</div>
+          <p class="text-slate-300 leading-relaxed">
+            India's open-source DPI stack (Identity, Instant Payments, Data Empowerment) backed by the Global Digital Public Infrastructure Repository (GDPIR) for developing economies.
+          </p>
+          <div class="pt-1 font-mono text-amber-400">Aadhaar + UPI + DigiLocker Blueprint</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial News & Policy Briefings Grid -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-lg font-extrabold text-white">Authorized G20 India Intelligence Briefings</h3>
+        <span id="articleCountBadge" class="text-xs font-semibold text-slate-400">Showing 6 Briefings</span>
+      </div>
+      <div id="briefingsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- Sortable & Searchable Policy Matrix Table -->
+    <section class="bi-card p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base font-bold text-white">G20 India Policy & Initiative Comparison Matrix</h3>
+          <p class="text-xs text-slate-400">Search or click column headers to sort by Initiative, Pillar, Lead Coalition, or Target Horizon</p>
+        </div>
+        <input id="tableSearchInput" type="text" placeholder="Search initiatives, countries, or targets..."
+          class="w-full sm:w-72 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400" />
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="bg-slate-950 text-slate-300 uppercase tracking-wider border-b border-slate-800">
+            <tr>
+              <th class="p-3.5 cursor-pointer hover:text-amber-400" onclick="sortTable('initiative')">Initiative / Outcome ⇅</th>
+              <th class="p-3.5 cursor-pointer hover:text-amber-400" onclick="sortTable('pillarLabel')">Strategic Pillar ⇅</th>
+              <th class="p-3.5 cursor-pointer hover:text-amber-400" onclick="sortTable('coalition')">Key Partners / Coalition ⇅</th>
+              <th class="p-3.5 cursor-pointer hover:text-amber-400" onclick="sortTable('metric')">Quantified Benchmark ⇅</th>
+              <th class="p-3.5 cursor-pointer hover:text-amber-400" onclick="sortTable('status')">Implementation Status ⇅</th>
+            </tr>
+          </thead>
+          <tbody id="policyTableBody" class="divide-y divide-slate-800/80 bg-slate-900/40"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Deep Briefing Modal Reader -->
+  <div id="briefingModal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex items-start justify-between gap-4">
+        <div>
+          <span id="modalPillar" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-amber-500/15 text-amber-400"></span>
+          <h2 id="modalTitle" class="text-xl font-extrabold text-white mt-2"></h2>
+          <p id="modalMeta" class="text-xs text-slate-400 mt-1"></p>
+        </div>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2 cursor-pointer">✕</button>
+      </div>
+      <div id="modalBody" class="p-6 text-sm text-slate-200 leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto"></div>
+      <div class="px-6 py-3.5 bg-slate-950 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400">
+        <span>Author: <strong class="text-white">Mohit Sharma</strong> • G20 India Analytical Series</span>
+        <button onclick="closeModal()" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-4 py-1.5 rounded-lg cursor-pointer">
+          Close Briefing
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-800 bg-slate-900/60 mt-10 py-6 text-center text-xs text-slate-400">
+    <p>© 2026 <strong class="text-slate-200">Mohit Sharma</strong> — G20 India Policy, Economic & Strategic Intelligence Portal.</p>
+    <p class="mt-1 text-slate-500">Compiled from official G20 New Delhi Leaders' Declaration & MEA India G20 public policy frameworks.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
